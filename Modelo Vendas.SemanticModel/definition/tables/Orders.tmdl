@@ -1,0 +1,341 @@
+table Orders
+	lineageTag: ebec6f6f-0113-4828-b609-22e82404e96a
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7571a842-4095-4572-88c5-3e6766d3b55d
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b82d249-8f90-4dc0-854f-5357e39032ee
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ba8e013c-21c9-43dc-82ba-acc508621e92
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 249cf698-05b5-4c7f-ac14-0661956f8ccc
+		summarizeBy: none
+		sourceColumn: payment_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ecee39c0-3c1a-448d-89e1-afff204a8f0b
+		summarizeBy: none
+		sourceColumn: delivery_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 9d25a51c-c5ab-4735-8d80-914b0a01a89f
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_amount
+		dataType: double
+		lineageTag: fcba6c01-e2e3-4f29-ab35-18e7ffd52d0e
+		summarizeBy: sum
+		sourceColumn: order_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_delivery_fee
+		dataType: double
+		lineageTag: 02a86009-4d1d-4f16-a865-df8615b74c28
+		summarizeBy: sum
+		sourceColumn: order_delivery_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_delivery_cost
+		dataType: double
+		lineageTag: a86489a5-9f91-4f12-acdd-8a363eeda09e
+		summarizeBy: sum
+		sourceColumn: order_delivery_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_created_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 162eca12-5c5d-4be1-ad5a-e6e9e9d7078e
+		summarizeBy: sum
+		sourceColumn: order_created_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_created_minute
+		dataType: int64
+		formatString: 0
+		lineageTag: 24928b4e-47ee-48e5-aa94-6ed3235e0d8c
+		summarizeBy: sum
+		sourceColumn: order_created_minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_created_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 06320c51-eb0c-4aa4-a131-f8c190187f0a
+		summarizeBy: sum
+		sourceColumn: order_created_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_created_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bfb7fd6-8d9e-4922-bea4-494bbd165410
+		summarizeBy: sum
+		sourceColumn: order_created_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_created_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7390dfa2-d387-428b-93f6-0fac267bbd6b
+		summarizeBy: sum
+		sourceColumn: order_created_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_moment_created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2bff3ff7-896e-450d-b3e5-650980d0efff
+		summarizeBy: none
+		sourceColumn: order_moment_created
+
+		variation Variation
+			isDefault
+			relationship: ee70d4d1-f7c6-4cbb-8cbb-d6f8473d8dad
+			defaultHierarchy: LocalDateTable_ffd23d0b-2627-496e-9e97-4d90ed2d2d0d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_moment_accepted
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 58078ca2-5149-437c-bfd1-1d197bd80f5c
+		summarizeBy: none
+		sourceColumn: order_moment_accepted
+
+		variation Variation
+			isDefault
+			relationship: 9e7854a8-d4fc-489f-833f-424779d38f03
+			defaultHierarchy: LocalDateTable_62d2edff-8099-4f1a-9f4a-3625169cf765.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_moment_ready
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ae36ea12-01be-4383-b272-89a844b598e1
+		summarizeBy: none
+		sourceColumn: order_moment_ready
+
+		variation Variation
+			isDefault
+			relationship: 4da5e87b-38c7-4b60-b308-fd7a93c3f176
+			defaultHierarchy: LocalDateTable_0f1141bc-358a-402d-9f4a-d01363b4d8b0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_moment_collected
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1c512698-1431-4e18-8c21-c1e9b0d4b59d
+		summarizeBy: none
+		sourceColumn: order_moment_collected
+
+		variation Variation
+			isDefault
+			relationship: 648b11e7-ba20-4e80-a3f6-d92f45ca0aa3
+			defaultHierarchy: LocalDateTable_6f7cbcd7-f82a-48eb-aa78-dd8a24c6f1c9.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_moment_in_expedition
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e5bfc089-2d4d-45b9-ac42-89738f3272c7
+		summarizeBy: none
+		sourceColumn: order_moment_in_expedition
+
+		variation Variation
+			isDefault
+			relationship: db9470d8-eb54-43a9-add0-1dc681d4bd11
+			defaultHierarchy: LocalDateTable_10990da5-ff33-4de5-abb6-7b2522bb0322.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_moment_delivering
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 672accf8-25e5-41a0-a6f0-91006418acf5
+		summarizeBy: none
+		sourceColumn: order_moment_delivering
+
+		variation Variation
+			isDefault
+			relationship: 1ab1240f-20d6-4e77-af08-e1e91da6157e
+			defaultHierarchy: LocalDateTable_0126699a-3b5c-46b4-946a-0c7f0c8f8f6b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_moment_delivered
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 84c16694-2717-4332-8410-f25900a65f37
+		summarizeBy: none
+		sourceColumn: order_moment_delivered
+
+		variation Variation
+			isDefault
+			relationship: 28c02d4b-60eb-4041-8f41-1a17ceb6d6ca
+			defaultHierarchy: LocalDateTable_0f8e1e43-8ab6-4ca6-aa83-85e9e61354e4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_moment_finished
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 14808b92-4118-4ead-a996-e9930aca0809
+		summarizeBy: none
+		sourceColumn: order_moment_finished
+
+		variation Variation
+			isDefault
+			relationship: 9bdfe813-d035-483f-90a4-f6d832b92542
+			defaultHierarchy: LocalDateTable_ad418d00-cd9a-42ae-8665-5560f11fa930.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_metric_collected_time
+		dataType: double
+		lineageTag: a0b087bd-b9c2-45ff-b5c3-d7acfe5a341f
+		summarizeBy: sum
+		sourceColumn: order_metric_collected_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_metric_paused_time
+		dataType: double
+		lineageTag: 22589017-88c4-45e9-9182-4f4661095ae3
+		summarizeBy: sum
+		sourceColumn: order_metric_paused_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_metric_production_time
+		dataType: double
+		lineageTag: e78be85e-5a3a-41d2-a2bf-ad401f4d65d1
+		summarizeBy: sum
+		sourceColumn: order_metric_production_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_metric_walking_time
+		dataType: double
+		lineageTag: 280af663-8d56-477f-9c82-58fb5e538966
+		summarizeBy: sum
+		sourceColumn: order_metric_walking_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_metric_expediton_speed_time
+		dataType: double
+		lineageTag: 5f5c9cf3-4fa1-49ec-8a66-151bbe72f47d
+		summarizeBy: sum
+		sourceColumn: order_metric_expediton_speed_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_metric_transit_time
+		dataType: double
+		lineageTag: 48af892b-95f0-42ed-954f-440893aa78c5
+		summarizeBy: sum
+		sourceColumn: order_metric_transit_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_metric_cycle_time
+		dataType: double
+		lineageTag: 0c1a3729-ab0e-4438-b1e4-423e5106c25a
+		summarizeBy: sum
+		sourceColumn: order_metric_cycle_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATA_X
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e8be00d-7541-4cd3-80ee-847f044cc6b1
+		summarizeBy: none
+		sourceColumn: DATA_X
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\paulo\OneDrive\Desktop\dados_tratados (7).xlsx"), null, true),
+				    Tabela5_Table = Fonte{[Item="Tabela5",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela5_Table,{{"order_id", Int64.Type}, {"store_id", Int64.Type}, {"channel_id", Int64.Type}, {"payment_order_id", Int64.Type}, {"delivery_order_id", Int64.Type}, {"order_status", type text}, {"order_amount", type number}, {"order_delivery_fee", type number}, {"order_delivery_cost", type number}, {"order_created_hour", Int64.Type}, {"order_created_minute", Int64.Type}, {"order_created_day", Int64.Type}, {"order_created_month", Int64.Type}, {"order_created_year", Int64.Type}, {"order_moment_created", type datetime}, {"order_moment_accepted", type datetime}, {"order_moment_ready", type datetime}, {"order_moment_collected", type datetime}, {"order_moment_in_expedition", type datetime}, {"order_moment_delivering", type datetime}, {"order_moment_delivered", type datetime}, {"order_moment_finished", type datetime}, {"order_metric_collected_time", type number}, {"order_metric_paused_time", type number}, {"order_metric_production_time", type number}, {"order_metric_walking_time", type number}, {"order_metric_expediton_speed_time", type number}, {"order_metric_transit_time", type number}, {"order_metric_cycle_time", type number}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Tipo Alterado", "order_moment_created", "order_moment_created - Copiar"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna Duplicada",{{"order_moment_created - Copiar", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"order_moment_created - Copiar", "DATA_X"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

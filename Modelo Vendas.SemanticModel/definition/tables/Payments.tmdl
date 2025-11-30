@@ -1,0 +1,64 @@
+table Payments
+	lineageTag: c7990882-63e5-42f4-8e24-39a9b57c8f4f
+
+	column payment_id
+		dataType: string
+		lineageTag: 729da21c-04b3-4683-b50d-df586533e3a2
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_order_id
+		dataType: string
+		lineageTag: 2726ef9d-e953-4102-aa32-df23fcaf1e6e
+		summarizeBy: none
+		sourceColumn: payment_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_amount
+		dataType: string
+		lineageTag: 2d86f03b-8645-4388-93d7-952703b368d4
+		summarizeBy: none
+		sourceColumn: payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_fee
+		dataType: string
+		lineageTag: 1505da6c-5840-493e-8b47-1e7282faa26a
+		summarizeBy: none
+		sourceColumn: payment_fee
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: d14e3653-0759-487a-95f9-a6170dd5585e
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_status
+		dataType: string
+		lineageTag: 01ad5d87-99f9-42de-b3ad-2747c6dd4e58
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Payments = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\paulo\OneDrive\Desktop\dados_tratados (7).xlsx"), null, true),
+				    Tabela6_Table = Fonte{[Item="Tabela6",Kind="Table"]}[Data]
+				in
+				    Tabela6_Table
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

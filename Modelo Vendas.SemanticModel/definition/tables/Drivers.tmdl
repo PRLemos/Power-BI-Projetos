@@ -1,0 +1,42 @@
+table Drivers
+	lineageTag: 8ae6aa98-260b-497f-9ca3-5d419b4f656b
+
+	column driver_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 84b1d3d8-5413-4807-8aef-6843802dcdd7
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_modal
+		dataType: string
+		lineageTag: 074d6411-c5a2-4546-ad1b-8193d54a286d
+		summarizeBy: none
+		sourceColumn: driver_modal
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_type
+		dataType: string
+		lineageTag: 42f215f0-0628-48dd-bf68-a123c76313c0
+		summarizeBy: none
+		sourceColumn: driver_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Drivers = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\paulo\OneDrive\Desktop\dados_tratados (7).xlsx"), null, true),
+				    Tabela3_Table = Fonte{[Item="Tabela3",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela3_Table,{{"driver_id", Int64.Type}, {"driver_modal", type text}, {"driver_type", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

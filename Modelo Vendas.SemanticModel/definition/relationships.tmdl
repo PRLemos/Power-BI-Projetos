@@ -1,0 +1,73 @@
+relationship 9e7854a8-d4fc-489f-833f-424779d38f03
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_moment_accepted
+	toColumn: LocalDateTable_62d2edff-8099-4f1a-9f4a-3625169cf765.Date
+
+relationship 4da5e87b-38c7-4b60-b308-fd7a93c3f176
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_moment_ready
+	toColumn: LocalDateTable_0f1141bc-358a-402d-9f4a-d01363b4d8b0.Date
+
+relationship 648b11e7-ba20-4e80-a3f6-d92f45ca0aa3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_moment_collected
+	toColumn: LocalDateTable_6f7cbcd7-f82a-48eb-aa78-dd8a24c6f1c9.Date
+
+relationship db9470d8-eb54-43a9-add0-1dc681d4bd11
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_moment_in_expedition
+	toColumn: LocalDateTable_10990da5-ff33-4de5-abb6-7b2522bb0322.Date
+
+relationship 1ab1240f-20d6-4e77-af08-e1e91da6157e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_moment_delivering
+	toColumn: LocalDateTable_0126699a-3b5c-46b4-946a-0c7f0c8f8f6b.Date
+
+relationship 28c02d4b-60eb-4041-8f41-1a17ceb6d6ca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_moment_delivered
+	toColumn: LocalDateTable_0f8e1e43-8ab6-4ca6-aa83-85e9e61354e4.Date
+
+relationship 9bdfe813-d035-483f-90a4-f6d832b92542
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_moment_finished
+	toColumn: LocalDateTable_ad418d00-cd9a-42ae-8665-5560f11fa930.Date
+
+relationship AutoDetected_1df0bb4f-c685-4d9d-b993-e31d86d07e6f
+	fromColumn: Orders.channel_id
+	toColumn: Channels.channel_id
+
+relationship AutoDetected_1ebfed64-a065-42a7-ba1b-9d74fd7a9be8
+	fromColumn: Deliveries.delivery_order_id
+	toColumn: Orders.delivery_order_id
+
+relationship AutoDetected_6b1bb37b-c9c6-422c-a9cf-bdd32c7cd90f
+	fromColumn: Deliveries.driver_id
+	toColumn: Drivers.driver_id
+
+relationship AutoDetected_4ddd6733-e6ca-4112-b1cd-48575060ac6e
+	fromColumn: Stores.hub_id
+	toColumn: Hubs.hub_id
+
+relationship AutoDetected_888f49bf-e0d5-46ea-bc0a-ada6067d17fc
+	fromColumn: Orders.store_id
+	toColumn: Stores.store_id
+
+relationship AutoDetected_9d47e937-0c84-4a35-8f8a-11b1bf0636d3
+	fromColumn: Payments.payment_order_id
+	toColumn: Orders.payment_order_id
+
+relationship 8f0a6d51-30b8-4dfd-916e-5a97ddea75d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CALENDAR.Date
+	toColumn: LocalDateTable_b9d95ade-16bb-4883-894c-c581b18b0d17.Date
+
+relationship ee70d4d1-f7c6-4cbb-8cbb-d6f8473d8dad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_moment_created
+	toColumn: LocalDateTable_ffd23d0b-2627-496e-9e97-4d90ed2d2d0d.Date
+
+relationship 39f133a9-7b1e-ac55-e40c-2bc0898575ba
+	fromColumn: Orders.DATA_X
+	toColumn: CALENDAR.Date
+

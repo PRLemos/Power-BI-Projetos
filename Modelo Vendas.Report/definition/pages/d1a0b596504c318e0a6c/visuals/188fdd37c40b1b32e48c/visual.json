@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "188fdd37c40b1b32e48c",
+  "position": {
+    "x": 43.8957475994513,
+    "y": 259.86282578875171,
+    "z": 4000,
+    "height": 100.08230452674897,
+    "width": 200.16460905349794
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Meansure"
+                    }
+                  },
+                  "Property": "TempoMedioResposta"
+                }
+              },
+              "queryRef": "_Meansure.TempoMedioResposta",
+              "nativeQueryRef": "TempoMedioResposta"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

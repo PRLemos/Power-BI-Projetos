@@ -1,0 +1,61 @@
+table Deliveries
+	lineageTag: 88575541-ed13-471e-bbb3-6c09cac1b6e5
+
+	column delivery_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f58fb221-26fe-43e7-9976-761f25031528
+		summarizeBy: sum
+		sourceColumn: delivery_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 58aa8ac4-02df-48f5-834c-0746a7709c9d
+		summarizeBy: none
+		sourceColumn: delivery_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d44f199-2ffc-4438-b002-c9d4f3d25a78
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_distance_meters
+		dataType: int64
+		formatString: 0
+		lineageTag: 94f1bd42-d11d-430c-8d14-9a388244741c
+		summarizeBy: sum
+		sourceColumn: delivery_distance_meters
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_status
+		dataType: string
+		lineageTag: 2d976b2c-a55b-4365-96e0-44c305fa3248
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Deliveries = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\paulo\OneDrive\Desktop\dados_tratados (7).xlsx"), null, true),
+				    Tabela2_Table = Fonte{[Item="Tabela2",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela2_Table,{{"delivery_id", Int64.Type}, {"delivery_order_id", Int64.Type}, {"driver_id", Int64.Type}, {"delivery_distance_meters", Int64.Type}, {"delivery_status", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

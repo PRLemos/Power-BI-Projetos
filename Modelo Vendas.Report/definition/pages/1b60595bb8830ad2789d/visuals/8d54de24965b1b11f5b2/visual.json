@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "8d54de24965b1b11f5b2",
+  "position": {
+    "x": 143.30434782608697,
+    "y": 132.17391304347825,
+    "z": 0,
+    "height": 346.43478260869563,
+    "width": 414.60869565217394
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CALENDAR"
+                    }
+                  },
+                  "Property": "MÊS NOME"
+                }
+              },
+              "queryRef": "CALENDAR.MÊS NOME",
+              "nativeQueryRef": "MÊS NOME",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Meansure"
+                    }
+                  },
+                  "Property": "TotalPedidos"
+                }
+              },
+              "queryRef": "_Meansure.TotalPedidos",
+              "nativeQueryRef": "TotalPedidos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Meansure"
+                  }
+                },
+                "Property": "TotalPedidos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

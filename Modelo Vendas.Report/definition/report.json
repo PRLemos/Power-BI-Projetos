@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU10",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom8706930948991997.json",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "payPalKPIDonutChart55A431AB15A540ED924ACD72ED8D259F"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU10",
+          "path": "BaseThemes/CY25SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Desktop_-_1103579930253469521.svg",
+          "path": "Desktop_-_1103579930253469521.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Custom8706930948991997.json",
+          "path": "Custom8706930948991997.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Desktop_-_129370508199670684.svg",
+          "path": "Desktop_-_129370508199670684.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Desktop_-_96614634738990519.svg",
+          "path": "Desktop_-_96614634738990519.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Desktop_-_712836476750282144.svg",
+          "path": "Desktop_-_712836476750282144.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Desktop_-_8960882785801085.svg",
+          "path": "Desktop_-_8960882785801085.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Desktop_-_10743773461026388.svg",
+          "path": "Desktop_-_10743773461026388.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

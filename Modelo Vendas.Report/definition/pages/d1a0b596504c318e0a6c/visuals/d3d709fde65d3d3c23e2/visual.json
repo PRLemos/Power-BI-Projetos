@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "d3d709fde65d3d3c23e2",
+  "position": {
+    "x": 323.07270233196158,
+    "y": 565.37722908093269,
+    "z": 8000,
+    "height": 100.08230452674897,
+    "width": 200.16460905349794
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Meansure"
+                    }
+                  },
+                  "Property": "CustoMedioEntrega"
+                }
+              },
+              "queryRef": "_Meansure.CustoMedioEntrega",
+              "nativeQueryRef": "CustoMedioEntrega"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1345.0079718199197,
+            "y": 286.87156318761288
+          },
+          "nodeIndex": "_Meansure",
+          "nodeLineageTag": "0869961e-40dc-4ab6-b89f-9380a61af909",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1121.7741673616674,
+            "y": 0
+          },
+          "nodeIndex": "Channels",
+          "nodeLineageTag": "55e465ff-2416-4dc2-a157-067e0e65bc57",
+          "size": {
+            "height": 164.64080918841677,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 905.8126030414229,
+            "y": 581.52215842925511
+          },
+          "nodeIndex": "Deliveries",
+          "nodeLineageTag": "88575541-ed13-471e-bbb3-6c09cac1b6e5",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1174.2120177620041,
+            "y": 428.82935167860319
+          },
+          "nodeIndex": "Drivers",
+          "nodeLineageTag": "8ae6aa98-260b-497f-9ca3-5d419b4f656b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 685.00113081750033
+          },
+          "nodeIndex": "Hubs",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 618.40310509091887,
+            "y": 224.18561195193416
+          },
+          "nodeIndex": "Orders",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 341.88255078854172,
+            "y": -50
+          },
+          "nodeIndex": "Payments",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 334.18391684479718,
+            "y": 470.83347429816172
+          },
+          "nodeIndex": "Stores",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 8.3874301591281437,
+            "y": 170.92721379987239
+          },
+          "nodeIndex": "CALENDAR",
+          "nodeLineageTag": "e06dd1c1-976a-4fbb-be82-baf6ef7e973b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 79.553182037699941,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

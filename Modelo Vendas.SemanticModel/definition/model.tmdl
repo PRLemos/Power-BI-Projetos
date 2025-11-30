@@ -1,0 +1,36 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Channels","Deliveries","Drivers","Hubs","Orders","Payments","Stores","_Meansure"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Channels
+ref table Deliveries
+ref table Drivers
+ref table Hubs
+ref table Orders
+ref table DateTableTemplate_16a19994-b5aa-4f24-b024-0b9e995e70f1
+ref table LocalDateTable_62d2edff-8099-4f1a-9f4a-3625169cf765
+ref table LocalDateTable_0f1141bc-358a-402d-9f4a-d01363b4d8b0
+ref table LocalDateTable_6f7cbcd7-f82a-48eb-aa78-dd8a24c6f1c9
+ref table LocalDateTable_10990da5-ff33-4de5-abb6-7b2522bb0322
+ref table LocalDateTable_0126699a-3b5c-46b4-946a-0c7f0c8f8f6b
+ref table LocalDateTable_0f8e1e43-8ab6-4ca6-aa83-85e9e61354e4
+ref table LocalDateTable_ad418d00-cd9a-42ae-8665-5560f11fa930
+ref table Payments
+ref table Stores
+ref table _Meansure
+ref table CALENDAR
+ref table LocalDateTable_b9d95ade-16bb-4883-894c-c581b18b0d17
+ref table LocalDateTable_ffd23d0b-2627-496e-9e97-4d90ed2d2d0d
+
+ref cultureInfo pt-BR
+

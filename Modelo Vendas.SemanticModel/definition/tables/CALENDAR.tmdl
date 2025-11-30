@@ -1,0 +1,155 @@
+table CALENDAR
+	lineageTag: e06dd1c1-976a-4fbb-be82-baf6ef7e973b
+
+	column Date
+		formatString: General Date
+		lineageTag: 548b45f8-ad0a-4bb7-8940-1bbbefe8b3ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 8f0a6d51-30b8-4dfd-916e-5a97ddea75d2
+			defaultHierarchy: LocalDateTable_b9d95ade-16bb-4883-894c-c581b18b0d17.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO
+		lineageTag: f82a40da-3faf-4f79-b9bc-0ae7d5e8d64d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ANO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MÊS NOME'
+		lineageTag: 6610eb25-5ead-431f-afec-d3f29606243a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MÊS NOME]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MÊS COMPLETO'
+		lineageTag: 57d6a1c7-57d3-42a7-8d6e-58462ac3e5b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MÊS COMPLETO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MÊS
+		formatString: 0
+		lineageTag: 5a768edb-2742-482d-b80a-6f0ecfb0d8fa
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MÊS]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIMESTRE
+		lineageTag: b00f101b-86b3-4aad-a952-9733794dfc41
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TRIMESTRE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANO-MES
+		lineageTag: a24b8b3f-80d9-4759-84ab-3856c589d661
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ANO-MES]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMANA
+		formatString: 0
+		lineageTag: 6ec42e90-8a10-4f77-8a96-ebec63db92fa
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SEMANA]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA
+		formatString: 0
+		lineageTag: e63e90f6-a5f9-411b-b72d-24470f9cc043
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DIA]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DIA NOME'
+		lineageTag: c5f5a34d-ac1c-496d-87c9-8ad2655c2f0a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DIA NOME]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SEMANA DO MÊS'
+		lineageTag: 12cc3ce4-2c70-450e-9577-75e7f5b8ac4b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SEMANA DO MÊS]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MÊS MARCADO'
+		lineageTag: 1dd141d9-5e9e-4ef6-b58a-75acaab311ed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MÊS MARCADO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUINZENA
+		lineageTag: a613875c-0790-43a9-b7d8-f64db58dbbdd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [QUINZENA]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CALENDAR = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDARAUTO(),
+				    "ANO", FORMAT([Date], "YYYY"),
+				    "MÊS NOME", UPPER(FORMAT([Date], "MMM")),
+				    "MÊS COMPLETO", UPPER(FORMAT([Date], "MMMM")),
+				    "MÊS", MONTH([Date]),
+				    "TRIMESTRE", FORMAT([Date], "Q º - TRI"),
+				    "ANO-MES", CONCATENATE(YEAR([Date]), FORMAT(MONTH([Date]), "00")),
+				    "SEMANA", WEEKNUM([Date]),
+				    "DIA", DAY([Date]),
+				    "DIA NOME", UPPER(FORMAT([Date], "DDD")),
+				    "SEMANA DO MÊS", SWITCH(
+				        INT((DAY([Date]) - 1) / 7) + 1,
+				        1, "PRIMEIRA SEMANA",
+				        2, "SEGUNDA SEMANA",
+				        3, "TERCEIRA SEMANA",
+				        4, "QUARTA SEMANA",
+				        5, "QUINTA SEMANA"
+				    ),
+				    // Coluna: MÊS COM MARCAÇÃO DO MÊS ATUAL
+				    "MÊS MARCADO", IF(
+				        MONTH([Date]) = MONTH(TODAY()) && YEAR([Date]) = YEAR(TODAY()),
+				        "Mês Atual: " & FORMAT([Date], "MMM"),
+				        FORMAT([Date], "MMMM")
+				    ),
+				    // Coluna: QUINZENA
+				    "QUINZENA", IF(
+				        DAY([Date]) <= 15,
+				        "1ª Quinz. " & FORMAT([Date], "MMM"),
+				        "2ª Quinz. " & FORMAT([Date], "MMM")
+				    )
+				)
+
+	annotation PBI_Id = c1dc96ac1d8d42fea209afee232f94bb
+

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "aa6d0f84b2d181ab3b12",
+  "displayName": "Entregas",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1450,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Desktop - 8.svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Desktop_-_8960882785801085.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "2bd4bec31befc600a5e5",
+      "target": "94713b048636861ff4ed",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2bd4bec31befc600a5e5",
+      "target": "b7c295c354e074488e16",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2bd4bec31befc600a5e5",
+      "target": "1c5137e531a64cd21b18",
+      "type": "DataFilter"
+    }
+  ]
+}

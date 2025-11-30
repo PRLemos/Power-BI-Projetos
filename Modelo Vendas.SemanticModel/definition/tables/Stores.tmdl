@@ -1,0 +1,78 @@
+table Stores
+	lineageTag: 738dd428-fd7a-4821-a6c6-65d160432313
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ec59548d-d3d2-4f5d-98ca-11e5f906f861
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b045fad7-014c-4ae0-815a-60f6587a6460
+		summarizeBy: none
+		sourceColumn: hub_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 741ecbe8-7a45-4419-94c2-56b07c39a4ab
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_segment
+		dataType: string
+		lineageTag: b0ad28d1-11b9-4889-bf8f-b1f481520bf3
+		summarizeBy: none
+		sourceColumn: store_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_plan_price
+		dataType: int64
+		formatString: 0
+		lineageTag: 28843a18-3a04-4ad5-b31c-fb6ebc182b66
+		summarizeBy: sum
+		sourceColumn: store_plan_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_latitude
+		dataType: int64
+		formatString: 0
+		lineageTag: 94d5980f-223a-47d6-8f9c-a54b4c1c697a
+		summarizeBy: sum
+		sourceColumn: store_latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_longitude
+		dataType: int64
+		formatString: 0
+		lineageTag: ee2a761b-8084-4274-9708-22a6ec1d94f6
+		summarizeBy: sum
+		sourceColumn: store_longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stores = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\paulo\OneDrive\Desktop\dados_tratados (7).xlsx"), null, true),
+				    Tabela7_Table = Fonte{[Item="Tabela7",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela7_Table,{{"store_id", Int64.Type}, {"hub_id", Int64.Type}, {"store_name", type text}, {"store_segment", type text}, {"store_plan_price", Int64.Type}, {"store_latitude", Int64.Type}, {"store_longitude", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

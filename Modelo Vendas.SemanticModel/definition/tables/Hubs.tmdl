@@ -1,0 +1,72 @@
+table Hubs
+	lineageTag: e673bef5-e153-4ebb-b119-9728d2aafbe2
+
+	column hub_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d37c03ac-b0f9-4e02-8a1d-1816aa238487
+		summarizeBy: none
+		sourceColumn: hub_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_name
+		dataType: string
+		lineageTag: b204d058-6957-4361-9087-89218260155a
+		summarizeBy: none
+		sourceColumn: hub_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_city
+		dataType: string
+		lineageTag: 261dc7d8-7433-4e29-ada1-d61d40302961
+		summarizeBy: none
+		sourceColumn: hub_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_state
+		dataType: string
+		lineageTag: 37d6adb2-2a7e-4738-a986-8198ed66a0c6
+		summarizeBy: none
+		sourceColumn: hub_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column hub_latitude
+		dataType: double
+		lineageTag: 47e5941c-7262-4b5a-909e-f2f638f86f5c
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: hub_latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hub_longitude
+		dataType: double
+		lineageTag: 3b4ce6f2-2f4f-43fc-9fe0-bf81956f7cc2
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: hub_longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Hubs = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\paulo\OneDrive\Desktop\dados_tratados (7).xlsx"), null, true),
+				    Tabela4_Table = Fonte{[Item="Tabela4",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela4_Table,{{"hub_id", Int64.Type}, {"hub_name", type text}, {"hub_city", type text}, {"hub_state", type text}, {"hub_latitude", type number}, {"hub_longitude", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

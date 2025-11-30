@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "d5e52182f2df20b16b4d",
+  "displayName": "Overview",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1450,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Desktop - 7.svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Desktop_-_712836476750282144.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "c805f563179945643c8e",
+      "target": "0d205767c5e19ba1801c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c805f563179945643c8e",
+      "target": "5168e796bff408914a56",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c805f563179945643c8e",
+      "target": "43289dc5479d587dd9cc",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "0d205767c5e19ba1801c",
+      "target": "5168e796bff408914a56",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0d205767c5e19ba1801c",
+      "target": "43289dc5479d587dd9cc",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "0d205767c5e19ba1801c",
+      "target": "c805f563179945643c8e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "43289dc5479d587dd9cc",
+      "target": "0d205767c5e19ba1801c",
+      "type": "DataFilter"
+    }
+  ]
+}

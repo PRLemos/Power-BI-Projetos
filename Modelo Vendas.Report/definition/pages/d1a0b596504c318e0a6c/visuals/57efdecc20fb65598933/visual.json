@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "57efdecc20fb65598933",
+  "position": {
+    "x": 774.3209876543209,
+    "y": 0,
+    "z": 15000,
+    "height": 150,
+    "width": 200.16460905349794
+  },
+  "visual": {
+    "visualType": "card",
+    "autoSelectVisualType": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Meansure"
+                    }
+                  },
+                  "Property": "TotalPedidosPorMes"
+                }
+              },
+              "queryRef": "_Meansure.TotalPedidosPorMes",
+              "nativeQueryRef": "TotalPedidosPorMes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,42 @@
+table Channels
+	lineageTag: 55e465ff-2416-4dc2-a157-067e0e65bc57
+
+	column channel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f7ef372-19ac-4a17-8a8e-c1cdb16f7041
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_name
+		dataType: string
+		lineageTag: 866fe93f-a9cc-48c9-8de7-0484b442e970
+		summarizeBy: none
+		sourceColumn: channel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_type
+		dataType: string
+		lineageTag: 142495cf-3997-4874-a23e-4aebdee3ed1e
+		summarizeBy: none
+		sourceColumn: channel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Channels = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\paulo\OneDrive\Desktop\dados_tratados (7).xlsx"), null, true),
+				    Tabela1_Table = Fonte{[Item="Tabela1",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela1_Table,{{"channel_id", Int64.Type}, {"channel_name", type text}, {"channel_type", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
